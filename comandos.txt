@@ -1,2 +1,3 @@
 comandos
 Creación proyecto react: npm create vite@latest ejercicio1 -- --template react
+Run: npm run dev
