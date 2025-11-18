@@ -1,9 +1,10 @@
+// Componente que genera como una ventana emergente con detalles de la serie
 function Dialog({ show, onClose, isFavorite, onToggleFavorite }) {
   if (!show) return null;
 
   return (
     <div className="dialog-overlay" onClick={onClose}> {/* Todo lo que este fuera del contenido se sale automaticamente del Dialog */}
-      <div className="dialog-content" onClick={(e) => e.stopPropagation()}>
+      <div className="dialog-content" onClick={(e) => e.stopPropagation()}> {/* Evita la propagacion de eventos por causa del primer div */}
         <button className="dialog-close" onClick={onClose}>
           ×
         </button>
@@ -18,11 +19,13 @@ function Dialog({ show, onClose, isFavorite, onToggleFavorite }) {
           />
           <div className="dialog-info">
             <h2>{show.name}</h2>
+
             <div className="dialog-meta">
               {show.rating?.average && <span>⭐ {show.rating.average}/10</span>}
               {show.premiered && <span>📅 {show.premiered}</span>}
               {show.status && <span>📺 {show.status}</span>}
             </div>
+
             {show.genres && show.genres.length > 0 && (
               <div className="genres">
                 {show.genres.map((genre, idx) => (
@@ -32,17 +35,20 @@ function Dialog({ show, onClose, isFavorite, onToggleFavorite }) {
                 ))}
               </div>
             )}
+
             {show.summary && (
               <div
                 className="summary"
                 dangerouslySetInnerHTML={{ __html: show.summary }}
               />
             )}
+
             {show.network && (
               <p>
                 <strong>Red:</strong> {show.network.name}
               </p>
             )}
+
             {show.officialSite && (
               <a
                 href={show.officialSite}

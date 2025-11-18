@@ -1,5 +1,6 @@
 import "./SearchBar.css";
 
+// Componente de barra de búsqueda
 function SearchBar({ searchQuery, setSearchQuery, onSearch, loading }) {
   return (
     <form onSubmit={onSearch} className="search-form">

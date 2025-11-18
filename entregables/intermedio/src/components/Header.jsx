@@ -1,5 +1,7 @@
 import SearchBar from "./SearchBar";
 
+
+// Header, contiene el buscador y el boton de favoritos
 function Header({
   searchQuery,
   setSearchQuery,

@@ -1,3 +1,4 @@
+// Componente de tarjeta de una serie
 function SerieCard({ show, onOpenDetails, isFavorite, onToggleFavorite }) {
   return (
     <div className="serie-card">
