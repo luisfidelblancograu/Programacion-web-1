@@ -14,7 +14,7 @@ function SearchSongWidget({
 
   const [songs, setSongs] = useState([]); // Lista de coincidencias de canciones
 
-  // Buscar artistas en la API de Spotify
+  // Buscar canciones en la API de Spotify
   const searchSongs = async (query) => {
     if (!query.trim()) return;
 
@@ -64,7 +64,7 @@ function SearchSongWidget({
     <div className="bg-gray-700 p-4 rounded-lg">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between text-sm font-semibold text-emerald-400 uppercase tracking-wider hover:text-emerald-300 transition mb-3"
+        className="w-full flex items-center justify-between text-sm font-semibold text-emerald-400 uppercase tracking-wider hover:text-emerald-300 transition"
       >
         <span className="flex items-center gap-2">
           <Disc size={16} /> Canciones Semilla
