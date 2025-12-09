@@ -24,11 +24,6 @@ export default function Home() {
   };
 
   return (
-      <button onClick={handleLogin}>Boton</button>);
-
-    {/* 
-      
-      
       <div className="min-h-screen bg-gradient-to-br from-zinc-900 via-black to-zinc-900 text-white flex flex-col items-center justify-between font-sans">
       
 
@@ -78,13 +73,7 @@ export default function Home() {
       </div>
 
     </div>
-      
-      
-      
-      */}
-
-  
-
+  );
   
 }
 
