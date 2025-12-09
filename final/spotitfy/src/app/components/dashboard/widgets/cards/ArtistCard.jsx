@@ -1,9 +1,10 @@
 import { Plus } from 'lucide-react'
 
-function ArtistCard({urlPhoto, nameArtist, genreArtist}) {
+function ArtistCard({urlPhoto, nameArtist, genreArtist, onClick, className}) {
   return (
-    <div className="bg-zinc-800 p-2 pr-2 pl-2 rounded-2xl mb-2 hover:bg-zinc-700 transition cursor-pointer
-                      flex items-center justify-between"
+    <div className={`p-2 pr-2 pl-2 rounded-2xl mb-2 cursor-pointer
+                      flex items-center justify-between ${className}`}
+          onClick={onClick}
     >
       <div className="flex items-center gap-4  flex-col lg:flex-row">
         <img className="rounded-full lg:w-12 w-12"

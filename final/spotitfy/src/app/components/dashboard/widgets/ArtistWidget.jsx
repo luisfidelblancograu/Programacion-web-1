@@ -7,13 +7,12 @@ import { useState } from 'react';
 
 function ArtistWidget({ searchArtist, setSearchArtist, selectedArtist, setSelectedArtist }) {
 
-  const [artists, setArtists] = useState([]);
+  const [artists, setArtists] = useState([]); // Lista de coincidencias de artistas
 
   // Buscar artistas en la API de Spotify
   const searchArtists = async (e) => {
     if (!searchArtist.trim()) return;
 
-    // setLoading(true); // Iniciar Loading
     try {
 
       const token = await getAccessToken();
@@ -27,7 +26,7 @@ function ArtistWidget({ searchArtist, setSearchArtist, selectedArtist, setSelect
         `https://api.spotify.com/v1/search?q=${searchArtist}&type=artist&limit=5`,
         {
           headers: {
-            'Authorization': `Bearer ${token}`, // ✅ Enviar el token
+            'Authorization': `Bearer ${token}`, // Enviar token
           }
         }
       );
@@ -38,8 +37,20 @@ function ArtistWidget({ searchArtist, setSearchArtist, selectedArtist, setSelect
 
     } catch (err) {
       console.error("Error al buscar artistas:", err);
-    } finally {
-      // setLoading(false); // Finalizar Loading
+    }
+  };
+
+  // ✅ Función helper para verificar si un artista está seleccionado
+  const isSelected = (artist) => {
+    return selectedArtist.some(a => a.id === artist.id);
+  };
+
+  // ✅ Función para toggle (añadir/quitar) artista
+  const toggleArtist = (artist) => {
+    if (isSelected(artist)) {
+      setSelectedArtist(selectedArtist.filter(a => a.id !== artist.id));
+    } else {
+      setSelectedArtist([...selectedArtist, artist]);
     }
   };
 
@@ -57,7 +68,6 @@ function ArtistWidget({ searchArtist, setSearchArtist, selectedArtist, setSelect
             onChange={(e) => {
                 setSearchArtist(e.target.value)
                 setArtists([]); // Limpia la lista de artistas al cambiar el texto
-                // Opcional: Podrías implementar una búsqueda en tiempo real aquí si
                 searchArtists(); // Llama a la función de búsqueda al cambiar el texto
               }
             }
@@ -76,11 +86,10 @@ function ArtistWidget({ searchArtist, setSearchArtist, selectedArtist, setSelect
         {
           selectedArtist.map(artist => (
           <SelectedArtist 
-            key={artist}
-            nameArtist={artist}
-            removeArtist={() => {
-              setSelectedArtist(selectedArtist.filter(a => a !== artist));
-            }}
+            key={artist.id}
+            urlPhoto={artist.images[0]?.url || "https://pixsector.com/cache/517d8be6/av5c8336583e291842624.png"}
+            nameArtist={artist.name}
+            onClick={() => toggleArtist(artist)}
           />
         ))
         }
@@ -100,11 +109,9 @@ function ArtistWidget({ searchArtist, setSearchArtist, selectedArtist, setSelect
               urlPhoto={artist.images[0]?.url || "https://pixsector.com/cache/517d8be6/av5c8336583e291842624.png"}
               nameArtist={artist.name}
               genreArtist={artist.genres[0] || "Desconocido"}
-              selectArtist={() => {
-                if (!selectedArtist.includes(artist.name)) {
-                  setSelectedArtist([...selectedArtist, artist.name]);
-                }
-              }}
+              className={(isSelected(artist)) ? "bg-emerald-600 hover:bg-emerald-700 transition" : "bg-zinc-800 hover:bg-zinc-700 transition"}
+              onClick={() => toggleArtist(artist)}
+              
             />
           ))
           /* 
