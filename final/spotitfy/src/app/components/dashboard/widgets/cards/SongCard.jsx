@@ -1,11 +1,13 @@
 import { Plus } from 'lucide-react'
 
-function SongCard({urlPhoto, nameSong, nameArtist}) {
+function SongCard({urlPhoto, nameSong, nameArtist, className, onClick}) {
   return (
-    <div className="bg-zinc-800 first:mt-4 mt-2 mb-2 p-2 pr-2 pl-2 rounded-2xl mb-2 hover:bg-zinc-700 transition cursor-pointer
-                      flex items-center justify-between"
+    <div className={`first:mt-4 mt-2 mb-2 p-2 pr-2 pl-2 rounded-2xl mb-2 cursor-pointer
+                      flex items-center justify-between ${className}`}
     >
-      <div className="flex items-center gap-4  flex-col lg:flex-row">
+      <div className="flex items-center gap-4  flex-col lg:flex-row"
+        onClick={onClick}
+      >
         <img className="rounded-2xl lg:w-12 w-12"
           src={urlPhoto} 
           alt={`Foto de ${nameSong}`}
