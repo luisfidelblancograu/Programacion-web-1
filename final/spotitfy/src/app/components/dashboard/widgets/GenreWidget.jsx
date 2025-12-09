@@ -3,6 +3,14 @@ import { useState } from "react";
 
 function GenreWidget({ genres, selectedGenres, toggleGenre }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [openCategories, setOpenCategories] = useState({});
+
+  const toggleCategory = (category) => {
+    setOpenCategories((prev) => ({
+      ...prev,
+      [category]: !prev[category],
+    }));
+  };
 
   return (
     <div className="mb-4 bg-gray-700 p-4 rounded">
@@ -17,22 +25,42 @@ function GenreWidget({ genres, selectedGenres, toggleGenre }) {
       </button>
 
       {isOpen && (
-        <div className="space-y-3 mt-3">
-          <div className="flex flex-wrap gap-2">
-            {genres.map((g) => (
+        <div className="space-y-2 mt-3 max-h-96 overflow-y-auto">
+          {Object.entries(genres).map(([category, subgenres]) => (
+            <div key={category} className="bg-gray-800 rounded-md">
               <button
-                key={g}
-                onClick={() => toggleGenre(g)}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-all cursor-pointer ${
-                  selectedGenres.includes(g)
-                    ? "bg-emerald-500 text-black border-emerald-500 font-bold"
-                    : "bg-zinc-800 border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-zinc-200"
-                }`}
+                onClick={() => toggleCategory(category)}
+                className="w-full flex items-center justify-between p-2 text-left hover:bg-gray-750 transition rounded-md"
               >
-                {g}
+                <span className="text-sm font-medium text-zinc-200">
+                  {category}
+                </span>
+                {openCategories[category] ? (
+                  <ChevronUp size={16} />
+                ) : (
+                  <ChevronDown size={16} />
+                )}
               </button>
-            ))}
-          </div>
+
+              {openCategories[category] && (
+                <div className="px-2 pb-2 flex flex-wrap gap-1.5">
+                  {subgenres.map((genre) => (
+                    <button
+                      key={genre}
+                      onClick={() => toggleGenre(genre)}
+                      className={`px-2 py-1 rounded text-xs font-medium border transition-all cursor-pointer ${
+                        selectedGenres.includes(genre)
+                          ? "bg-emerald-500 text-black border-emerald-500 font-bold"
+                          : "bg-zinc-700 border-zinc-600 text-zinc-300 hover:border-zinc-400 hover:text-zinc-100"
+                      }`}
+                    >
+                      {genre}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
         </div>
       )}
     </div>
