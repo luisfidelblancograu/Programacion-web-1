@@ -66,8 +66,8 @@ function SearchSongWidget({
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between text-sm font-semibold text-emerald-400 uppercase tracking-wider hover:text-emerald-300 transition"
       >
-        <span className="flex items-center gap-2">
-          <Disc size={16} /> Canciones Semilla
+        <span className="flex items-center gap-2 mb-2">
+          <Disc size={16} /> Canciones
         </span>
         {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
       </button>

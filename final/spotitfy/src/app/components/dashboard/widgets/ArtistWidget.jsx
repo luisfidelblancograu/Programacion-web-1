@@ -93,7 +93,7 @@ function ArtistWidget({
             />
           </div>
 
-          <div className="flex flex-wrap gap-2 items-center mb-0.5">
+          <div className="flex flex-wrap gap-2 items-center mb-1">
             {
               // Muestra la lista de artistas seleccionados
               selectedArtist.length !== 0 && <span>Seleccionados: </span>
