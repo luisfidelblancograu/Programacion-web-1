@@ -19,7 +19,7 @@ function GenreWidget({ genres, selectedGenres, toggleGenre }) {
         className="w-full flex items-center justify-between text-sm font-semibold text-emerald-400 uppercase tracking-wider hover:text-emerald-300 transition"
       >
         <span className="flex items-center gap-2">
-          <Layers size={16} /> Géneros (Multiselección)
+          <Layers size={16} /> Géneros
         </span>
         {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
       </button>

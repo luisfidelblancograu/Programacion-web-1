@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import React from "react";
 import { useState } from "react";
-import { toast } from 'sonner';
+import { toast } from "sonner";
 
 function PlayListDisplay({
   className,
@@ -135,10 +135,10 @@ function PlayListDisplay({
         {/* Table Header */}
         <div className="grid grid-cols-12 gap-4 text-xs font-semibold text-zinc-500 uppercase tracking-wider border-b border-zinc-800 pb-2 mb-4 px-2">
           <div className="col-span-1 text-center">#</div>
-          <div className="col-span-6 md:col-span-5">Título</div>
-          <div className="col-span-3 hidden md:block">Características</div>
+          <div className="col-span-6 md:col-span-4 lg:col-span-5">Título</div>
+          <div className="col-span-3 hidden md:block md:col-span-3">Características</div>
           <div className="col-span-2 text-right">Duración</div>
-          <div className="col-span-3 md:col-span-1 text-right">Acciones</div>
+          <div className="col-span-3 md:col-span-2 lg:col-span-1 text-right">Acciones</div>
         </div>
 
         {playList.length === 0 ? (
@@ -164,7 +164,7 @@ function PlayListDisplay({
                 </div>
 
                 {/* Title & Artist */}
-                <div className="col-span-6 md:col-span-5">
+                <div className="col-span-6 md:col-span-4 lg:col-span-5">
                   <h3
                     className={`font-medium text-sm truncate ${
                       song.isFavorite ? "text-emerald-400" : "text-white"
@@ -178,7 +178,7 @@ function PlayListDisplay({
                 </div>
 
                 {/* Traits (Desktop only) */}
-                <div className="col-span-3 hidden md:block">
+                <div className="col-span-3 hidden md:block md:col-span-3">
                   <span className="text-xs px-2 py-1 bg-zinc-800 rounded-md text-zinc-400 border border-zinc-700/50">
                     {song.traits}
                   </span>
@@ -190,7 +190,7 @@ function PlayListDisplay({
                 </div>
 
                 {/* Actions */}
-                <div className="col-span-3 md:col-span-1 flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="col-span-3 md:col-span-2 lg:col-span-1 flex items-center justify-end gap-2 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
                   <button
                     onClick={() => toggleFavorite(song.id)}
                     className={`hover:scale-110 transition-transform ${

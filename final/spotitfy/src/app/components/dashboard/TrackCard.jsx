@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { SlidersHorizontal, X } from "lucide-react";
 
 import ArtistWidget from "@/app/components/dashboard/widgets/ArtistWidget";
 import SearchSongWidget from "@/app/components/dashboard/widgets/SearchSongWidget";
@@ -12,7 +13,7 @@ import PopularityWidget from "@/app/components/dashboard/widgets/PopularityWidge
 const MOCK_DECADES = ["70s", "80s", "90s", "00s", "10s", "20s"];
 
 const MOCK_GENRES_MAP = {
-  "Pop": [
+  Pop: [
     "pop",
     "indie-pop",
     "synth-pop",
@@ -22,7 +23,7 @@ const MOCK_GENRES_MAP = {
     "j-pop",
     "j-idol",
     "cantopop",
-    "mandopop"
+    "mandopop",
   ],
   "Rock & Metal": [
     "rock",
@@ -43,7 +44,7 @@ const MOCK_GENRES_MAP = {
     "grindcore",
     "metal-misc",
     "psych-rock",
-    "rockabilly"
+    "rockabilly",
   ],
   "Electrónica & Dance": [
     "electronic",
@@ -67,7 +68,7 @@ const MOCK_GENRES_MAP = {
     "dance",
     "j-dance",
     "disco",
-    "garage"
+    "garage",
   ],
   "Hip-Hop, R&B & Soul": [
     "hip-hop",
@@ -76,7 +77,7 @@ const MOCK_GENRES_MAP = {
     "soul",
     "funk",
     "groove",
-    "gospel"
+    "gospel",
   ],
   "Latino & Caribeño": [
     "latin",
@@ -94,7 +95,7 @@ const MOCK_GENRES_MAP = {
     "dancehall",
     "dub",
     "ska",
-    "afrobeat"
+    "afrobeat",
   ],
   "Jazz, Blues & Clásica": [
     "jazz",
@@ -102,7 +103,7 @@ const MOCK_GENRES_MAP = {
     "classical",
     "opera",
     "piano",
-    "guitar"
+    "guitar",
   ],
   "Folk & Country": [
     "folk",
@@ -111,7 +112,7 @@ const MOCK_GENRES_MAP = {
     "honky-tonk",
     "acoustic",
     "singer-songwriter",
-    "songwriter"
+    "songwriter",
   ],
   "Mood & Ambiente": [
     "chill",
@@ -123,7 +124,7 @@ const MOCK_GENRES_MAP = {
     "happy",
     "sad",
     "romance",
-    "summer"
+    "summer",
   ],
   "Actividades & Temáticas": [
     "party",
@@ -137,7 +138,7 @@ const MOCK_GENRES_MAP = {
     "movies",
     "soundtracks",
     "show-tunes",
-    "comedy"
+    "comedy",
   ],
   "Mundo & Regional": [
     "world-music",
@@ -150,8 +151,8 @@ const MOCK_GENRES_MAP = {
     "iranian",
     "turkish",
     "malay",
-    "philippines-opm"
-  ]
+    "philippines-opm",
+  ],
 };
 
 function TrackCard({
@@ -175,43 +176,80 @@ function TrackCard({
   playList,
   setPlayList,
 }) {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <section
-      className={`bg-gray-800 text-white flex flex-col ${className || ""}`}
-    >
-      <h2 className="text-2xl font-bold p-4 pb-0">Track Card</h2>
-      <div className="flex-1 overflow-y-auto p-4 pt-4">
-        <ArtistWidget
-          searchArtist={searchArtist}
-          setSearchArtist={setSearchArtist}
-          selectedArtist={selectedArtist}
-          setSelectedArtist={setSelectedArtist}
+    <>
+      {/* Floating Button (Mobile Only) */}
+      <button
+        onClick={() => setIsOpen(true)}
+        className="lg:hidden fixed bottom-6 right-6 bg-emerald-500 p-4 rounded-full shadow-lg z-40 hover:bg-emerald-600 transition-colors"
+        aria-label="Abrir filtros"
+      >
+        <SlidersHorizontal size={24} />
+      </button>
+
+      {/* Overlay (Mobile Only) */}
+      {isOpen && (
+        <div
+          className="lg:hidden fixed inset-0 bg-black/60 z-[45]"
+          onClick={() => setIsOpen(false)}
         />
-        <SearchSongWidget
-          searchSong={searchSong}
-          setSearchSong={setSearchSong}
-          playList={playList}
-          setPlayList={setPlayList}
-        />
-        <DecadeWidget
-          decades={MOCK_DECADES}
-          decadeValue={decade}
-          setDecadeValue={setDecade}
-        />
-        <GenreWidget
-          genres={MOCK_GENRES_MAP}
-          selectedGenres={selectedGenres}
-          toggleGenre={toggleGenre}
-        />
-        <MoodWidget energyLevel={energyLevel} setEnergyLevel={setEnergyLevel} />
-        <PopularityWidget
-          popularityScore={popularityScore}
-          setPopularityScore={setPopularityScore}
-          currentPopColor={currentPopColor}
-          currentPopLabel={currentPopLabel}
-        />
-      </div>
-    </section>
+      )}
+
+      {/* Drawer */}
+      <section
+        className={`bg-gray-800 text-white flex flex-col
+          fixed inset-y-0 left-0 w-[85%] max-w-sm z-[50] transition-transform duration-300
+          ${isOpen ? "translate-x-0" : "-translate-x-full"}
+          lg:static lg:translate-x-0 lg:w-80 lg:flex-shrink-0 lg:h-full lg:min-h-0 lg:transition-none lg:z-auto`}
+      >
+        <div className="flex items-center justify-between p-4 pb-0">
+          <h2 className="text-2xl font-bold">Track Card</h2>
+          <button
+            onClick={() => setIsOpen(false)}
+            className="lg:hidden hover:text-emerald-500 transition-colors"
+            aria-label="Cerrar filtros"
+          >
+            <X size={24} />
+          </button>
+        </div>
+        <div className="flex-1 overflow-y-auto p-4 pt-4">
+          <ArtistWidget
+            searchArtist={searchArtist}
+            setSearchArtist={setSearchArtist}
+            selectedArtist={selectedArtist}
+            setSelectedArtist={setSelectedArtist}
+          />
+          <SearchSongWidget
+            searchSong={searchSong}
+            setSearchSong={setSearchSong}
+            playList={playList}
+            setPlayList={setPlayList}
+          />
+          <DecadeWidget
+            decades={MOCK_DECADES}
+            decadeValue={decade}
+            setDecadeValue={setDecade}
+          />
+          <GenreWidget
+            genres={MOCK_GENRES_MAP}
+            selectedGenres={selectedGenres}
+            toggleGenre={toggleGenre}
+          />
+          <MoodWidget
+            energyLevel={energyLevel}
+            setEnergyLevel={setEnergyLevel}
+          />
+          <PopularityWidget
+            popularityScore={popularityScore}
+            setPopularityScore={setPopularityScore}
+            currentPopColor={currentPopColor}
+            currentPopLabel={currentPopLabel}
+          />
+        </div>
+      </section>
+    </>
   );
 }
 

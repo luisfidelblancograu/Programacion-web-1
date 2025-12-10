@@ -5,7 +5,7 @@ import PlayListDisplay from "./PlayListDisplay";
 import TrackCard from "./TrackCard";
 import { useState } from "react";
 import { getAccessToken } from "@/lib/auth";
-import { toast } from 'sonner';
+import { toast } from "sonner";
 
 function Main({ className }) {
   // State for widgets -- TRACKCARD
@@ -161,52 +161,17 @@ function Main({ className }) {
     return filtered.length > 0 ? filtered : tracks;
   };
 
-  // Obtener audio features y filtrar por energía
-  const filterByEnergy = async (tracks, token) => {
-    const trackIds = tracks
-      .slice(0, 50)
-      .map((t) => t.id)
-      .join(",");
-
-    const response = await fetch(
-      `https://api.spotify.com/v1/audio-features?ids=${trackIds}`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
-
-    const data = await response.json();
-    const audioFeatures = data.audio_features || [];
-
-    // Mapear energía a tracks
-    const tracksWithEnergy = tracks.slice(0, 50).map((track, index) => ({
-      ...track,
-      energy: audioFeatures[index]?.energy || 0.5,
-    }));
-
-    // Filtrar por energía
-    const targetEnergy = energyLevel / 100;
-    const filtered = tracksWithEnergy.filter(
-      (track) => Math.abs(track.energy - targetEnergy) <= 0.25
-    );
-
-    return filtered.length > 0 ? filtered : tracksWithEnergy;
-  };
-
-  // Obtener etiqueta de energía
-  const getEnergyLabel = (energy) => {
-    if (energy >= 0.8) return "Alta Energía";
-    if (energy >= 0.5) return "Media Energía";
+  // Obtener etiqueta de energía basada en el nivel seleccionado
+  const getEnergyLabel = () => {
+    if (energyLevel >= 80) return "Alta Energía";
+    if (energyLevel >= 50) return "Media Energía";
     return "Baja Energía";
   };
 
   // Crear objeto de canción
   const createSongObject = (track) => {
     const popLabel = getPopularityLabel(track.popularity);
-    const energyLabel =
-      track.energy !== undefined
-        ? getEnergyLabel(track.energy)
-        : "Energía Desconocida";
+    const energyLabel = getEnergyLabel();
 
     return {
       id: track.id,
@@ -235,10 +200,11 @@ function Main({ className }) {
       if (tracks.length === 0) return null;
 
       const popularityFiltered = filterByPopularity(tracks);
-      const energyFiltered = await filterByEnergy(popularityFiltered, token);
 
       const randomTrack =
-        energyFiltered[Math.floor(Math.random() * energyFiltered.length)];
+        popularityFiltered[
+          Math.floor(Math.random() * popularityFiltered.length)
+        ];
 
       return createSongObject(randomTrack);
     } catch (error) {
@@ -263,9 +229,8 @@ function Main({ className }) {
   };
 
   return (
-    <main className={`grid grid-cols-8 overflow-hidden ${className || ""}`}>
+    <main className={`flex flex-row overflow-hidden ${className || ""}`}>
       <TrackCard
-        className="col-span-2 h-full min-h-0"
         decade={decade}
         setDecade={setDecade}
         searchArtist={searchArtist}
@@ -284,9 +249,9 @@ function Main({ className }) {
         currentPopLabel={currentPopLabel}
         playList={playlist}
         setPlayList={setPlaylist}
-      ></TrackCard>
+      />
       <PlayListDisplay
-        className="col-span-6 h-full min-h-0 overflow-y-auto"
+        className="flex-1 h-full min-h-0 overflow-y-auto"
         playList={playlist}
         setPlayList={setPlaylist}
         currentPopColor={currentPopColor}
