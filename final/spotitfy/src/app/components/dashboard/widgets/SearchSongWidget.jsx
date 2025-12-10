@@ -2,6 +2,7 @@ import { Disc, Search, ChevronDown, ChevronUp } from "lucide-react";
 import SongCard from "./cards/SongCard";
 import { useState } from "react";
 import { getAccessToken } from "@/lib/auth";
+import { toast } from 'sonner';
 
 function SearchSongWidget({
   searchSong,
@@ -43,6 +44,7 @@ function SearchSongWidget({
       }
     } catch (err) {
       console.error("Error al buscar canciones:", err);
+      toast.error("Error al buscar artistas. Puede ser que tengas la sesion caducada.");
     }
   };
 

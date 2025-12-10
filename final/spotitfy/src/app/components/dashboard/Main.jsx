@@ -5,6 +5,7 @@ import PlayListDisplay from "./PlayListDisplay";
 import TrackCard from "./TrackCard";
 import { useState } from "react";
 import { getAccessToken } from "@/lib/auth";
+import { toast } from 'sonner';
 
 function Main({ className }) {
   // State for widgets -- TRACKCARD
@@ -78,8 +79,10 @@ function Main({ className }) {
       setPlaylist(songs);
     } catch (error) {
       console.error("Error generating playlist:", error);
+      toast.error("Error generating playlist. Please try again.");
     } finally {
       setIsGenerating(false);
+      toast.success("Playlist generated successfully!");
     }
   };
 
@@ -293,6 +296,7 @@ function Main({ className }) {
         handleClearPrefs={() => {
           handleClearPrefs();
           setPlaylist([]);
+          toast.success("Preferencias y playlist limpiadas!");
         }}
         playlistTitle={playlistTitle}
         setPlaylistTitle={setPlaylistTitle}

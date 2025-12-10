@@ -2,6 +2,7 @@ import { Mic2, Search, ChevronDown, ChevronUp } from "lucide-react";
 import ArtistCard from "./cards/ArtistCard";
 import SelectedArtist from "./selected/SelectedArtist";
 import { getAccessToken } from "@/lib/auth";
+import { toast } from 'sonner';
 
 import { useState } from "react";
 
@@ -43,6 +44,7 @@ function ArtistWidget({
       }
     } catch (err) {
       console.error("Error al buscar artistas:", err);
+      toast.error("Error al buscar artistas. Puede ser que tengas la sesion caducada.");
     }
   };
 
