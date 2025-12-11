@@ -45,7 +45,6 @@ function Main({ className }) {
 
   // State for playlist
   const [playlist, setPlaylist] = useState([]);
-  const [isGenerating, setIsGenerating] = useState(false);
 
   const handleClearPrefs = () => {
     setDecade(null);
@@ -59,7 +58,6 @@ function Main({ className }) {
 
   // Actions
   const handleGenerate = async () => {
-    setIsGenerating(true);
     try {
       const songs = [];
       const songIds = new Set();
@@ -77,12 +75,10 @@ function Main({ className }) {
       }
 
       setPlaylist(songs);
+      toast.success("Playlist generated successfully!");
     } catch (error) {
       console.error("Error generating playlist:", error);
       toast.error("Error generating playlist. Please try again.");
-    } finally {
-      setIsGenerating(false);
-      toast.success("Playlist generated successfully!");
     }
   };
 
@@ -228,6 +224,85 @@ function Main({ className }) {
     }
   };
 
+  const handleSavePlayList = async () => {
+    if (playlist.length === 0) {
+      toast.error("No hay canciones en la playlist para guardar");
+      return;
+    }
+
+    try {
+      const token = getAccessToken();
+
+      // 1. Obtener el ID del usuario actual
+      const userResponse = await fetch("https://api.spotify.com/v1/me", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (!userResponse.ok) {
+        throw new Error("No se pudo obtener información del usuario");
+      }
+
+      const userData = await userResponse.json();
+      const userId = userData.id;
+
+      // 2. Crear la playlist
+      const createPlaylistResponse = await fetch(
+        `https://api.spotify.com/v1/users/${userId}/playlists`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: playlistTitle || "Mi Playlist",
+            description: `Playlist generada con SonicFlow - ${new Date().toLocaleDateString()}`,
+            public: false,
+          }),
+        }
+      );
+
+      if (!createPlaylistResponse.ok) {
+        throw new Error("No se pudo crear la playlist");
+      }
+
+      const playlistData = await createPlaylistResponse.json();
+      const playlistId = playlistData.id;
+
+      // 3. Agregar las canciones a la playlist
+      const trackUris = playlist.map((song) => song.uri).filter(Boolean);
+
+      if (trackUris.length === 0) {
+        throw new Error("No hay URIs válidas para agregar");
+      }
+
+      const addTracksResponse = await fetch(
+        `https://api.spotify.com/v1/playlists/${playlistId}/tracks`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            uris: trackUris,
+          }),
+        }
+      );
+
+      if (!addTracksResponse.ok) {
+        throw new Error("No se pudieron agregar las canciones");
+      }
+
+      toast.success(
+        `¡Playlist "${playlistTitle}" guardada en tu cuenta de Spotify!`
+      );
+    } catch (error) {
+      console.error("Error saving playlist to Spotify:", error);
+      toast.error(`Error al guardar la playlist: ${error.message}`);
+    }
+  };
+
   return (
     <main className={`flex flex-row overflow-hidden ${className || ""}`}>
       <TrackCard
@@ -265,7 +340,8 @@ function Main({ className }) {
         }}
         playlistTitle={playlistTitle}
         setPlaylistTitle={setPlaylistTitle}
-      ></PlayListDisplay>
+        handleSavePlayList={handleSavePlayList}
+      />
     </main>
   );
 }
