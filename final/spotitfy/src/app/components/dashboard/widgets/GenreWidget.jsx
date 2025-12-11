@@ -1,10 +1,12 @@
 import { Layers, ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
 
-function GenreWidget({ genres, selectedGenres, toggleGenre }) {
+function GenreWidget({ className, genres, selectedGenres, toggleGenre }) {
   const [isOpen, setIsOpen] = useState(false);
   const [openCategories, setOpenCategories] = useState({});
 
+
+  // Función para abrir/cerrar una categoria
   const toggleCategory = (category) => {
     setOpenCategories((prev) => ({
       ...prev,
@@ -13,7 +15,7 @@ function GenreWidget({ genres, selectedGenres, toggleGenre }) {
   };
 
   return (
-    <div className="mb-4 bg-gray-700 p-4 rounded">
+    <div className={className}>
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between text-sm font-semibold text-emerald-400 uppercase tracking-wider hover:text-emerald-300 transition"
@@ -24,7 +26,7 @@ function GenreWidget({ genres, selectedGenres, toggleGenre }) {
         {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
       </button>
 
-      {isOpen && (
+      {isOpen && ( // Mostrar contenido si está abierto
         <div className="space-y-2 mt-3 max-h-96 overflow-y-auto">
           {Object.entries(genres).map(([category, subgenres]) => (
             <div key={category} className="bg-gray-800 rounded-md">

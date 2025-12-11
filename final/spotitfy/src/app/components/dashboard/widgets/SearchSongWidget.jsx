@@ -5,6 +5,7 @@ import { getAccessToken } from "@/lib/auth";
 import { toast } from 'sonner';
 
 function SearchSongWidget({
+  className,
   searchSong,
   setSearchSong,
   playList,
@@ -63,7 +64,7 @@ function SearchSongWidget({
   };
 
   return (
-    <div className="bg-gray-700 p-4 rounded-lg">
+    <div className={className}>
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between text-sm font-semibold text-emerald-400 uppercase tracking-wider hover:text-emerald-300 transition"
@@ -74,7 +75,7 @@ function SearchSongWidget({
         {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
       </button>
 
-      {isOpen && (
+      {isOpen && ( // Mostrar contenido si está abierto
         <div className="space-y-3">
           <div className="relative">
             <Search className="absolute left-3 top-3 text-zinc-500" size={18} />

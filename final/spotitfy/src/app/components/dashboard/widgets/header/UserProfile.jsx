@@ -31,7 +31,7 @@ function UserProfile() {
     <div className="flex items-center gap-3">
       <div className="text-right hidden sm:block">
         <p className="text-sm font-semibold">
-          {userprof?.display_name || "Usuario"}
+          {userprof?.display_name || "Tienes que iniciar sesión"}
         </p>
         <p className="text-xs text-zinc-400">
           {userprof?.product === "premium" ? "Plan Premium" : "Plan Free"}

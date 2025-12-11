@@ -1,17 +1,3 @@
-import {
-  Clock,
-  BarChart2,
-  Disc,
-  Play,
-  Plus,
-  Save,
-  RefreshCw,
-  Trash2,
-  Music,
-  Heart,
-  X,
-  Star,
-} from "lucide-react";
 import React from "react";
 import { useState, useEffect } from "react";
 
@@ -19,6 +5,7 @@ import SongSlide from "./widgets/playlistSection/SongSlide";
 import TitleSlide from "./widgets/playlistSection/TitleSlide";
 import TopInfoBar from "./widgets/playlistSection/TopInfoBar";
 import SongSlideEmpty from "./widgets/playlistSection/SongSlideEmpty";
+import FavoriteSlideEmpty from "./widgets/playlistSection/FavoriteSlideEmpty";
 
 function PlayListDisplay({
   className,
@@ -33,20 +20,15 @@ function PlayListDisplay({
   setPlaylistTitle,
   handleSavePlayList
 }) {
-  // Calculate total duration of the playList
-  const totalDurationMs = playList.reduce(
-    (total, track) => total + track.duration_ms,
-    0
-  );
+  // Calcula la duracion total de la playlist
+  const totalDurationMs = playList.reduce((total, track) => total + track.duration_ms, 0);
   const totalMinutes = Math.floor(totalDurationMs / 60000);
   const totalSeconds = Math.floor((totalDurationMs % 60000) / 1000);
-  const totalDurationStr = `${totalMinutes} min ${
-    totalSeconds < 10 ? "0" : ""
-  }${totalSeconds} sec`;
+  const totalDurationStr = `${totalMinutes} min ${totalSeconds < 10 ? "0" : ""}${totalSeconds} sec`;
 
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [showFavorites, setShowFavorites] = useState(false);
-  const [favoritesList, setFavoritesList] = useState([]);
+  const [isGenerating, setIsGenerating] = useState(false); // Estado de generación de playlist
+  const [showFavorites, setShowFavorites] = useState(false); // Flag para mostrar solo favoritos o viceversa
+  const [favoritesList, setFavoritesList] = useState([]); // Lista de canciones favoritas
 
   // Cargar favoritos desde localStorage al montar el componente
   useEffect(() => {
@@ -61,7 +43,7 @@ function PlayListDisplay({
     }
   }, []);
 
-  // Marcar canciones como favoritas cuando cambia la playlist
+  // Marcar canciones como favoritas cuando cambia la playlist (Entiendo que es asi lo que pide)
   useEffect(() => {
     if (playList.length > 0 && favoritesList.length > 0) {
       const updatedPlaylist = playList.map((song) => ({
@@ -80,12 +62,15 @@ function PlayListDisplay({
     }
   }, [playList.length, favoritesList]);
 
-  // Formatear duración de ms a mm:ss
+  // ? Funciones para la cancion individual
+
+  // Formatear duración de ms a mm:ss --> Para una cancion individual
   const formatTime = (durationMs) => {
     const minutes = Math.floor(durationMs / 60000);
     const seconds = Math.floor((durationMs % 60000) / 1000);
     return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
   };
+
 
   const toggleFavorite = (id) => {
     // Buscar la canción en la playlist actual
@@ -127,6 +112,9 @@ function PlayListDisplay({
     }
   };
 
+  // ? Funciones para la cancion individual
+
+  // Cambiar vista entre favoritos y playlist normal
   const handleToggleListView = () => {
     setShowFavorites(!showFavorites);
   };
@@ -134,8 +122,8 @@ function PlayListDisplay({
 
 
   return (
-    <div className={`bg-gray-900 text-white p-4 ${className || ""}`}>
-      {/* Top Info Bar */}
+    <div className={`${className || ""}`}>
+      {/* Informacion en la parte superior */}
       <div className="bg-gradient-to-b from-zinc-800/50 to-transparent p-8 pb-4">
         <TopInfoBar
           currentPopColor={currentPopColor}
@@ -163,13 +151,7 @@ function PlayListDisplay({
         {showFavorites ? (
           // Mostrar lista de favoritos
           favoritesList.length === 0 ? (
-            <div className="h-64 flex flex-col items-center justify-center text-zinc-500">
-              <Heart size={48} className="mb-4 opacity-20" />
-              <p>No tienes canciones favoritas.</p>
-              <p className="text-sm">
-                Marca canciones como favoritas para verlas aquí.
-              </p>
-            </div>
+            <FavoriteSlideEmpty />
           ) : (
             <div className="space-y-1">
               {favoritesList.map((song, idx) => (

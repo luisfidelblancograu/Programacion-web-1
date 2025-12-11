@@ -8,16 +8,19 @@ import { getAccessToken } from "@/lib/auth";
 import { toast } from "sonner";
 
 function Main({ className }) {
+
   // State for widgets -- TRACKCARD
-  const [decade, setDecade] = useState(null);
-  const [searchArtist, setSearchArtist] = useState("");
-  const [searchSong, setSearchSong] = useState("");
-  const [selectedGenres, setSelectedGenres] = useState([]);
-  const [energyLevel, setEnergyLevel] = useState(50);
-  const [popularityScore, setPopularityScore] = useState(70);
 
-  const [selectedArtist, setSelectedArtist] = useState([]);
+  const [decade, setDecade] = useState(null); // Decada seleccionada
+  const [selectedGenres, setSelectedGenres] = useState([]); // Generos seleccionados
+  const [energyLevel, setEnergyLevel] = useState(50); // Slider nivel de energia
+  const [popularityScore, setPopularityScore] = useState(70); // Slider popularidad
+  const [selectedArtist, setSelectedArtist] = useState([]); // Artistas seleccionados
 
+  const [searchArtist, setSearchArtist] = useState(""); // Buscador de artistas (Campo)
+  const [searchSong, setSearchSong] = useState(""); // Buscador de canciones (Campo)
+
+  // Seleccion <-> Deseleccion genero
   const toggleGenre = (genre) => {
     if (selectedGenres.includes(genre)) {
       setSelectedGenres(selectedGenres.filter((g) => g !== genre));
@@ -26,26 +29,30 @@ function Main({ className }) {
     }
   };
 
+  // Popularidad etiquetas getter
   const getPopularityLabel = (val) => {
     if (val >= 80) return "Mainstream";
     if (val >= 50) return "Popular";
     return "Underground";
   };
 
+  // Popularidad colores getter
   const getPopularityColor = (val) => {
     if (val >= 80) return "text-emerald-400";
     if (val >= 50) return "text-blue-400";
     return "text-purple-400";
   };
 
-  const currentPopLabel = getPopularityLabel(popularityScore);
+  const currentPopLabel = getPopularityLabel(popularityScore); 
   const currentPopColor = getPopularityColor(popularityScore);
 
-  // Playlist
 
-  // State for playlist
+  // State for widgets -- PLAYLIST
+
   const [playlist, setPlaylist] = useState([]);
+  const [playlistTitle, setPlaylistTitle] = useState("Mi Playlist");
 
+  // Limpiar preferencias 
   const handleClearPrefs = () => {
     setDecade(null);
     setSearchArtist("");
@@ -56,39 +63,7 @@ function Main({ className }) {
     setPopularityScore(70);
   };
 
-  // Actions
-  const handleGenerate = async () => {
-    try {
-      const songs = [];
-      const songIds = new Set();
-      let attempts = 0;
-      const maxAttempts = 50; // Máximo de intentos totales
-
-      while (songs.length < 10 && attempts < maxAttempts) {
-        const song = await generateRandomSong();
-        attempts++;
-
-        if (song && !songIds.has(song.id)) {
-          songs.push(song);
-          songIds.add(song.id);
-        }
-      }
-
-      setPlaylist(songs);
-      toast.success("Playlist generated successfully!");
-    } catch (error) {
-      console.error("Error generating playlist:", error);
-      toast.error("Error generating playlist. Please try again.");
-    }
-  };
-
-  // State for widgets -- TRACKCARD
-
-  // State for widgets -- PLAYLIST DISPLAY
-
-  const [playlistTitle, setPlaylistTitle] = useState("Mi Playlist");
-
-  // Construir query de búsqueda
+  // Construir query de búsqueda con todos los filtros ya obtenidos anteriormente
   const buildSearchQuery = () => {
     const queryParts = [];
 
@@ -130,14 +105,14 @@ function Main({ className }) {
         "sun",
       ];
       const randomTerm =
-        randomTerms[Math.floor(Math.random() * randomTerms.length)];
+        randomTerms[Math.floor(Math.random() * randomTerms.length)]; // Elegir término aleatorio basado en truncamientos para abajo
       queryParts.push(randomTerm);
     }
 
     return queryParts.join(" ");
   };
 
-  // Buscar canciones en Spotify
+  // Buscar canciones en Spotify por API
   const searchSpotifyTracks = async (query, token) => {
     const response = await fetch(
       `https://api.spotify.com/v1/search?q=${query}&type=track&limit=50`,
@@ -158,6 +133,7 @@ function Main({ className }) {
   };
 
   // Obtener etiqueta de energía basada en el nivel seleccionado
+  // ! NOTA: La API tenia un endpoint de búsqueda por energía (deprecated se quedo), así que se asigna la etiqueta basada en el slider
   const getEnergyLabel = () => {
     if (energyLevel >= 80) return "Alta Energía";
     if (energyLevel >= 50) return "Media Energía";
@@ -186,14 +162,14 @@ function Main({ className }) {
     };
   };
 
-  // Función principal
+  // Función principal que genera una cancion aleatoria basada en los filtros
   const generateRandomSong = async () => {
     try {
       const query = buildSearchQuery();
       const token = getAccessToken();
 
       const tracks = await searchSpotifyTracks(query, token);
-      if (tracks.length === 0) return null;
+      if (tracks.length === 0) toast.error("Error al generar una cancion aleatoria.");
 
       const popularityFiltered = filterByPopularity(tracks);
 
@@ -204,11 +180,39 @@ function Main({ className }) {
 
       return createSongObject(randomTrack);
     } catch (error) {
-      console.error("Error generating random song:", error);
+      console.error("Error al generar una cancion aleatoria:", error);
+      toast.error("Error al generar una cancion aleatoria.");
       return null;
     }
   };
 
+   // Generar playlist completa (Generar 10 canciones max con 50 tries para obtener canciones unicas siguiendo un concepto de set)
+  const handleGenerate = async () => {
+    try {
+      const songs = [];
+      const songIds = new Set();
+      let attempts = 0;
+      const maxAttempts = 50; // Máximo de intentos totales
+
+      while (songs.length < 10 && attempts < maxAttempts) {
+        const song = await generateRandomSong();
+        attempts++;
+
+        if (song && !songIds.has(song.id)) {
+          songs.push(song);
+          songIds.add(song.id);
+        }
+      }
+
+      setPlaylist(songs);
+      toast.success("Playlist generated successfully!");
+    } catch (error) {
+      console.error("Error generating playlist:", error);
+      toast.error("Error generating playlist. Please try again.");
+    }
+  };
+
+  // Añadir una cancion adicional a la playlist
   const handleAddMore = async () => {
     const existingIds = new Set(playlist.map((song) => song.id));
     let attempts = 0;
@@ -224,6 +228,7 @@ function Main({ className }) {
     }
   };
 
+  // Guardar playlist en la cuenta de Spotify del usuario que haya iniciado sesion
   const handleSavePlayList = async () => {
     if (playlist.length === 0) {
       toast.error("No hay canciones en la playlist para guardar");
@@ -233,7 +238,7 @@ function Main({ className }) {
     try {
       const token = getAccessToken();
 
-      // 1. Obtener el ID del usuario actual
+      // 1. Obtener el ID del usuario actual (Me da pereza hacer todo dashboard use client entonces se me ocurrio esta forma para minimizar ese abuso)
       const userResponse = await fetch("https://api.spotify.com/v1/me", {
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -276,6 +281,7 @@ function Main({ className }) {
         throw new Error("No hay URIs válidas para agregar");
       }
 
+      // Agregamos las canciones con las uris que dan en cada cancion
       const addTracksResponse = await fetch(
         `https://api.spotify.com/v1/playlists/${playlistId}/tracks`,
         {
@@ -298,8 +304,8 @@ function Main({ className }) {
         `¡Playlist "${playlistTitle}" guardada en tu cuenta de Spotify!`
       );
     } catch (error) {
-      console.error("Error saving playlist to Spotify:", error);
-      toast.error(`Error al guardar la playlist: ${error.message}`);
+      console.error("Error al guardar la playlist a Spotify:", error);
+      toast.error(`Error al guardar la playlist a Spotify: ${error.message}`);
     }
   };
 
@@ -326,16 +332,16 @@ function Main({ className }) {
         setPlayList={setPlaylist}
       />
       <PlayListDisplay
-        className="flex-1 h-full min-h-0 overflow-y-auto"
+        className="bg-gray-900 text-white p-4 flex-1 h-full min-h-0 overflow-y-auto"
         playList={playlist}
         setPlayList={setPlaylist}
         currentPopColor={currentPopColor}
         currentPopLabel={currentPopLabel}
-        handleGenerate={handleGenerate}
+        handleGenerate={handleGenerate} 
         handleAddMore={handleAddMore}
         handleClearPrefs={() => {
-          handleClearPrefs();
-          setPlaylist([]);
+          handleClearPrefs(); // Limpia preferencia
+          setPlaylist([]); // Limpio playlist
           toast.success("Preferencias y playlist limpiadas!");
         }}
         playlistTitle={playlistTitle}

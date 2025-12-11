@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { useState } from "react";
 
 function ArtistWidget({
+  className,
   searchArtist,
   setSearchArtist,
   selectedArtist,
@@ -63,7 +64,7 @@ function ArtistWidget({
   };
 
   return (
-    <div className="space-y-3 mb-4 bg-gray-700 p-4 rounded">
+    <div className={className}>
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between text-sm font-semibold text-emerald-400 uppercase tracking-wider hover:text-emerald-300 transition"
@@ -74,7 +75,7 @@ function ArtistWidget({
         {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
       </button>
 
-      {isOpen && (
+      {isOpen && ( // Mostrar contenido si está abierto
         <>
           <div className="relative">
             <Search className="absolute left-3 top-3 text-zinc-500" size={18} />
@@ -122,7 +123,6 @@ function ArtistWidget({
               </p>
             )
           }
-
           <div>
             {
               artists.map((artist) => (
@@ -142,14 +142,7 @@ function ArtistWidget({
                   onClick={() => toggleArtist(artist)}
                 />
               ))
-              /* 
-              <ArtistCard
-              urlPhoto="https://i.pinimg.com/736x/fa/d5/e7/fad5e79954583ad50ccb3f16ee64f66d.jpg"
-              nameArtist="Emo Boy"
-              genreArtist="Techno"
-            />
               
-              */
             }
           </div>
         </>

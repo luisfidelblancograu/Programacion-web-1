@@ -1,11 +1,11 @@
 import { Clock, ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
 
-function DecadeWidget({ decades, decadeValue, setDecadeValue }) {
+function DecadeWidget({ className, decades, decadeValue, setDecadeValue }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="bg-gray-700 p-4 rounded-lg mt-4 mb-4">
+    <div className={className}>
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between text-sm font-semibold text-emerald-400 uppercase tracking-wider hover:text-emerald-300 transition"
@@ -16,7 +16,7 @@ function DecadeWidget({ decades, decadeValue, setDecadeValue }) {
         {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
       </button>
 
-      {isOpen && (
+      {isOpen && ( // Mostrar contenido si está abierto
         <div className="space-y-3 mt-3">
           <div className="flex flex-wrap gap-2">
             {decades.map((d) => (

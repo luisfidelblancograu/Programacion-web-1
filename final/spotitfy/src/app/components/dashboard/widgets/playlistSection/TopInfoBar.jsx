@@ -21,6 +21,7 @@ function TopInfoBar({
   return (
     <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
       <div className="flex-1">
+        {/* Titulo de la playlist modificable */}
         <input
           type="text"
           value={playlistTitle}

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { SlidersHorizontal, X } from "lucide-react";
+import { SlidersHorizontal, Menu } from "lucide-react";
 
 import ArtistWidget from "@/app/components/dashboard/widgets/ArtistWidget";
 import SearchSongWidget from "@/app/components/dashboard/widgets/SearchSongWidget";
@@ -180,7 +180,7 @@ function TrackCard({
 
   return (
     <>
-      {/* Floating Button (Mobile Only) */}
+      {/* Boton Flotante (Solo para tamaño menor a 1024 px (lg <--> md)) */}
       <button
         onClick={() => setIsOpen(true)}
         className="lg:hidden fixed bottom-6 right-6 bg-emerald-500 p-4 rounded-full shadow-lg z-40 hover:bg-emerald-600 transition-colors"
@@ -189,10 +189,10 @@ function TrackCard({
         <SlidersHorizontal size={24} />
       </button>
 
-      {/* Overlay (Mobile Only) */}
+      {/* Overlay (Solo para tamaño menor a 1024 px (lg <--> md)) */}
       {isOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-black/60 z-[45]"
+          className="lg:hidden fixed inset-0 bg-black/60 z-45"
           onClick={() => setIsOpen(false)}
         />
       )}
@@ -200,48 +200,55 @@ function TrackCard({
       {/* Drawer */}
       <section
         className={`bg-gray-800 text-white flex flex-col
-          fixed inset-y-0 left-0 w-[85%] max-w-sm z-[50] transition-transform duration-300
+          fixed inset-y-0 left-0 w-[85%] max-w-sm z-50 transition-transform duration-300
           ${isOpen ? "translate-x-0" : "-translate-x-full"}
-          lg:static lg:translate-x-0 lg:w-80 lg:flex-shrink-0 lg:h-full lg:min-h-0 lg:transition-none lg:z-auto`}
+          lg:static lg:translate-x-0 lg:w-80 lg:shrink-0 lg:h-full lg:min-h-0 lg:transition-none lg:z-auto`}
       >
-        <div className="flex items-center justify-between p-4 pb-0">
-          <h2 className="text-2xl font-bold">Track Card</h2>
+        <div className="flex p-4 pb-0">
           <button
             onClick={() => setIsOpen(false)}
             className="lg:hidden hover:text-emerald-500 transition-colors"
             aria-label="Cerrar filtros"
           >
-            <X size={24} />
+            <Menu size={24} />
           </button>
         </div>
+
+        {/* Secciones Widget */}
         <div className="flex-1 overflow-y-auto p-4 pt-4">
           <ArtistWidget
+            className="space-y-3 mb-4 bg-gray-700 p-4 rounded"
             searchArtist={searchArtist}
             setSearchArtist={setSearchArtist}
             selectedArtist={selectedArtist}
             setSelectedArtist={setSelectedArtist}
           />
           <SearchSongWidget
+            className="space-y-3 mb-4 bg-gray-700 p-4 rounded"
             searchSong={searchSong}
             setSearchSong={setSearchSong}
             playList={playList}
             setPlayList={setPlayList}
           />
           <DecadeWidget
+            className="space-y-3 mb-4 bg-gray-700 p-4 rounded"
             decades={MOCK_DECADES}
             decadeValue={decade}
             setDecadeValue={setDecade}
           />
           <GenreWidget
+            className="space-y-3 mb-4 bg-gray-700 p-4 rounded"
             genres={MOCK_GENRES_MAP}
             selectedGenres={selectedGenres}
             toggleGenre={toggleGenre}
           />
           <MoodWidget
+            className="space-y-3 mb-4 bg-gray-700 p-4 rounded"
             energyLevel={energyLevel}
             setEnergyLevel={setEnergyLevel}
           />
           <PopularityWidget
+            className="space-y-3 mb-4 bg-gray-700 p-4 rounded"
             popularityScore={popularityScore}
             setPopularityScore={setPopularityScore}
             currentPopColor={currentPopColor}

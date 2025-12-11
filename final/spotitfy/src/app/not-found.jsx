@@ -1,9 +1,12 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Music, Home, ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
+
+  const router = useRouter();
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-zinc-900 to-black flex items-center justify-center p-4">
       <div className="max-w-md w-full text-center">
@@ -25,15 +28,15 @@ export default function NotFound() {
 
         {/* Actions */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link
-            href="/"
+          <button
+            onClick={() => router.push('/')}
             className="flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-bold py-3 px-6 rounded-full transition-all shadow-lg shadow-emerald-500/20 active:scale-95"
           >
             <Home size={20} />
             Ir al inicio
-          </Link>
+          </button>
           <button
-            onClick={() => window.history.back()}
+            onClick={() => router.back()}
             className="flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white font-medium py-3 px-6 rounded-full border border-zinc-700 transition-all"
           >
             <ArrowLeft size={20} />

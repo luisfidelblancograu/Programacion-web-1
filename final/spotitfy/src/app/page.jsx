@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { isAuthenticated, getSpotifyAuthUrl } from '@/lib/auth';
 
 import { Music } from 'lucide-react';
-import Footer from '@/app/components/Footer';
 
 export default function Home() {
   const router = useRouter();
@@ -24,7 +23,8 @@ export default function Home() {
   };
 
   return (
-      <div className="min-h-screen bg-gradient-to-br from-zinc-900 via-black to-zinc-900 text-white flex flex-col items-center justify-between font-sans">
+      <div className="min-h-screen bg-gradient-to-br from-zinc-900 via-black to-zinc-900 
+      text-white flex flex-col items-center justify-between font-sans">
       
 
       <div className="flex-1 flex flex-col justify-center items-center w-full max-w-md px-6">
@@ -37,7 +37,6 @@ export default function Home() {
           <p className="text-zinc-400 mt-2">Tu generador de playlists inteligente</p>
         </div>
 
-     
         <div className="w-full bg-zinc-800/50 backdrop-blur-md p-8 rounded-2xl border border-zinc-700/50 shadow-xl">
           <div className="space-y-4">
             <div>

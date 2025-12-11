@@ -2,6 +2,7 @@ import { TrendingUp, ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
 
 function PopularityWidget({
+  className,
   popularityScore,
   setPopularityScore,
   currentPopColor,
@@ -10,7 +11,7 @@ function PopularityWidget({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="space-y-3 mb-4 bg-gray-700 p-4 rounded">
+    <div className={className}>
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between text-sm font-semibold text-emerald-400 uppercase tracking-wider hover:text-emerald-300 transition"
@@ -28,7 +29,7 @@ function PopularityWidget({
         </div>
       </button>
 
-      {isOpen && (
+      {isOpen && ( // Mostrar contenido si está abierto
         <div className="mt-3">
           <div className="bg-zinc-800 p-4 rounded-lg border border-zinc-700/50">
             <input

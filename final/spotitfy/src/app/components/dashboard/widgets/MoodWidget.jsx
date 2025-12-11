@@ -1,11 +1,11 @@
 import { Sparkles, ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
 
-function MoodWidget({ energyLevel, setEnergyLevel }) {
+function MoodWidget({ className, energyLevel, setEnergyLevel }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="space-y-3 mb-4 bg-gray-700 p-4 rounded">
+    <div className={className}>
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between text-sm font-semibold text-emerald-400 uppercase tracking-wider hover:text-emerald-300 transition"
@@ -21,7 +21,7 @@ function MoodWidget({ energyLevel, setEnergyLevel }) {
         </div>
       </button>
 
-      {isOpen && (
+      {isOpen && ( // Mostrar contenido si está abierto
         <div className="mt-3">
           <div className="bg-zinc-800 p-4 rounded-lg">
             <input
