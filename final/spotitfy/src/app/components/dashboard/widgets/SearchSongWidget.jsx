@@ -2,7 +2,7 @@ import { Disc, Search, ChevronDown, ChevronUp } from "lucide-react";
 import SongCard from "./cards/SongCard";
 import { useState } from "react";
 import { getAccessToken } from "@/lib/auth";
-import { toast } from 'sonner';
+import { toast } from "sonner";
 
 function SearchSongWidget({
   className,
@@ -59,7 +59,19 @@ function SearchSongWidget({
     if (isSelected(track)) {
       setPlayList(playList.filter((a) => a.id !== track.id));
     } else {
-      setPlayList([...playList, track]);
+      const formattedTrack = {
+        id: track.id,
+        title: track.name,
+        artist: track.artists.map((artist) => artist.name).join(", "),
+        duration: track.duration_ms,
+        duration_ms: track.duration_ms,
+        traits: track.album.name || "Desconocido",
+        isFavorite: false,
+        uri: track.uri,
+        album: track.album,
+        artists: track.artists,
+      };
+      setPlayList([...playList, formattedTrack]);
     }
   };
 
