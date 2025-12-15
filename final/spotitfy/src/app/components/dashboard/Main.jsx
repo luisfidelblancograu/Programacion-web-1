@@ -205,7 +205,12 @@ function Main({ className }) {
       }
 
       setPlaylist(songs);
-      toast.success("Playlist generated successfully!");
+      if (songs.length === 0) {
+        toast.error("No se pudieron generar canciones con los filtros seleccionados. Intenta con otros filtros.");
+      }
+      else {
+        toast.success("Playlist generada con exito!");
+      }
     } catch (error) {
       console.error("Error generating playlist:", error);
       toast.error("Error generating playlist. Please try again.");
